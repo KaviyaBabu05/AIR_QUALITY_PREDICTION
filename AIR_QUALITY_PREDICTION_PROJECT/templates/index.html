@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Air Quality Monitoring</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7ff 0%, #eef2f9 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2c3e50;
+            padding: 20px;
+        }
+
+        .container { width:100%; max-width:700px; }
+
+        h2 {
+            font-size:2.2rem;
+            font-weight:600;
+            background: linear-gradient(135deg,#2b5a8c,#1e7b85);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.95);
+            padding:40px;
+            border-radius:30px;
+            box-shadow:0 20px 40px rgba(46,134,171,0.1);
+            position:relative;
+        }
+
+        .card::before {
+            content:'';
+            position:absolute;
+            top:0; left:0; right:0;
+            height:4px;
+            background: linear-gradient(90deg,#2b5a8c,#1e7b85,#3498a8);
+            border-radius:30px 30px 0 0;
+        }
+
+        .sensor-grid {
+            display:grid;
+            grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+            gap:15px;
+            margin:25px 0;
+        }
+
+        .sensor-item {
+            background: rgba(245,249,255,0.7);
+            border-radius:20px;
+            padding:20px;
+            text-align:center;
+            border:1px solid rgba(46,134,171,0.15);
+        }
+
+        .sensor-label {
+            font-size:0.9rem;
+            color:#5a7a9c;
+            margin-bottom:8px;
+        }
+
+        .sensor-value {
+            font-size:2rem;
+            font-weight:600;
+            color:#1e7b85;
+        }
+
+        .btn-group {
+            display:flex;
+            gap:15px;
+            margin-top:20px;
+        }
+
+        .btn {
+            flex:1;
+            padding:14px;
+            font-size:1rem;
+            border:none;
+            border-radius:50px;
+            cursor:pointer;
+            background: linear-gradient(135deg,#2b5a8c,#1e7b85);
+            color:white;
+        }
+
+        .btn.stop {
+            background: linear-gradient(135deg,#a83232,#d64545);
+        }
+
+        .info {
+            text-align:center;
+            margin-top:20px;
+            font-size:1rem;
+        }
+
+        .info span {
+            font-weight:600;
+            color:#1e7b85;
+        }
+
+        .result-box {
+            margin-top:25px;
+            padding:20px;
+            border-radius:20px;
+            background: rgba(43,90,140,0.05);
+            text-align:center;
+        }
+
+        #result {
+            font-size:1.6rem;
+            font-weight:600;
+            color:#1e7b85;
+        }
+
+        footer {
+            margin-top:30px;
+            text-align:center;
+            font-size:0.9rem;
+            color:#6c8ba0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Air Quality Monitoring System</h2>
+
+    <div class="card">
+
+        <div class="sensor-grid">
+            <div class="sensor-item">
+                <div class="sensor-label">MQ2</div>
+                <div class="sensor-value" id="mq2">-</div>
+            </div>
+
+            <div class="sensor-item">
+                <div class="sensor-label">MQ7</div>
+                <div class="sensor-value" id="mq7">-</div>
+            </div>
+
+            <div class="sensor-item">
+                <div class="sensor-label">Temperature</div>
+                <div class="sensor-value" id="temp">- °C</div>
+            </div>
+
+            <div class="sensor-item">
+                <div class="sensor-label">Humidity</div>
+                <div class="sensor-value" id="hum">- %</div>
+            </div>
+        </div>
+
+        <div class="info">
+            Batch Count: <span id="count">0</span> / 20  
+            <br>
+            Completed Cycles: <span id="cycle">0</span>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn" onclick="startCollection()">Start</button>
+            <button class="btn stop" onclick="stopCollection()">Stop</button>
+        </div>
+
+        <div class="result-box">
+            <div>Prediction Result</div>
+            <div id="result">-</div>
+        </div>
+
+    </div>
+
+    <footer>
+        © 2026 Air Quality ML + IoT Monitoring
+    </footer>
+</div>
+
+<script>
+let interval = null;
+
+function startCollection(){
+    fetch("/start")
+    .then(()=>{
+        document.getElementById("count").innerText = "0";
+        document.getElementById("result").innerText = "-";
+
+        if(!interval){
+            interval = setInterval(fetchData,1000);
+        }
+    });
+}
+
+function stopCollection(){
+    fetch("/stop")
+    .then(()=>{
+        clearInterval(interval);
+        interval = null;
+
+        document.getElementById("count").innerText = "0";
+    });
+}
+
+function fetchData(){
+    fetch("/live-data")
+    .then(res=>res.json())
+    .then(data=>{
+
+        if(data.status==="stopped"){
+            document.getElementById("count").innerText = "0";
+            return;
+        }
+
+        document.getElementById("mq2").innerText = data.mq2;
+        document.getElementById("mq7").innerText = data.mq7;
+        document.getElementById("temp").innerText = data.temp + " °C";
+        document.getElementById("hum").innerText = data.hum + " %";
+        document.getElementById("count").innerText = data.current_count;
+        document.getElementById("cycle").innerText = data.cycle;
+
+        if(data.prediction){
+            document.getElementById("result").innerText = data.prediction;
+        }
+    });
+}
+</script>
+
+</body>
+</html>
