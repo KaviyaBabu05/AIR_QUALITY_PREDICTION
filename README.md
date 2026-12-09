@@ -5,7 +5,7 @@ My Final Year Project
 
 IoT Based Air Pollution Monitoring Using Low-Cost Sensors and Machine Learning
 
-📌 Project Overview
+ Project Overview
 
 This project aims to develop a low-cost IoT-based air pollution monitoring system using gas sensors and machine learning.
 
@@ -13,7 +13,7 @@ The system continuously monitors air quality by detecting harmful gases and meas
 
 A Random Forest machine learning algorithm is used to predict air quality levels such as Low, Moderate, and High.
 
-🎯 Objectives
+ Objectives
 
 - To monitor air pollution in real time.
 - To detect harmful gases using low-cost sensors.
@@ -22,7 +22,7 @@ A Random Forest machine learning algorithm is used to predict air quality levels
 - To predict air quality using machine learning.
 - To provide remote monitoring through a web dashboard.
 
-🛠️ Hardware Components
+ Hardware Components
 
 - ESP32 Microcontroller
 - MQ2 Gas Sensor
@@ -30,7 +30,7 @@ A Random Forest machine learning algorithm is used to predict air quality levels
 - DHT11 Temperature and Humidity Sensor
 - Power Adapter
 
-💻 Software and Technologies
+ Software and Technologies
 
 - Python
 - Flask Framework
@@ -41,7 +41,7 @@ A Random Forest machine learning algorithm is used to predict air quality levels
 - IoT Cloud Platform
 - HTML and CSS
 
-⚙️ Working Principle
+ Working Principle
 
 1. MQ2 and MQ7 sensors detect harmful gases.
 2. DHT11 measures temperature and humidity.
@@ -51,7 +51,7 @@ A Random Forest machine learning algorithm is used to predict air quality levels
 6. Random Forest predicts the air quality level.
 7. Flask displays real-time sensor readings and predictions on a web dashboard.
 
-🤖 Machine Learning Algorithm
+ Machine Learning Algorithm
 
 Random Forest Algorithm
 
@@ -63,7 +63,7 @@ In this project, it is used to classify air quality into:
 - Moderate
 - High
 
-✨ Key Features
+ Key Features
 
 - Real-time air pollution monitoring
 - Wireless data transmission
@@ -72,7 +72,7 @@ In this project, it is used to classify air quality into:
 - Web-based monitoring dashboard
 - Low-cost and portable solution
 
-🚀 Future Enhancements
+ Future Enhancements
 
 - Integration of PM2.5 and PM10 sensors.
 - Mobile application development.
@@ -80,10 +80,10 @@ In this project, it is used to classify air quality into:
 - Solar-powered operation.
 - Large-scale smart city deployment.
 
-👩‍💻 Project Domain
+ Project Domain
 
 Internet of Things (IoT) | Embedded Systems | Machine Learning | Python
 
-📖 Conclusion
+ Conclusion
 
 This project provides an affordable solution for real-time air pollution monitoring by integrating IoT technology with machine learning. It helps monitor environmental conditions and predict air quality levels, supporting a healthier environment.
